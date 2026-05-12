@@ -5,4 +5,4 @@
 外注先の方は、着手前に次のページを確認してください。
 
 - [外注先向け運用ルール](Outsourcing-Rules)
-- [Codex Skills 設定](Codex-Skills)
+- [AI コーディングツール向けルール設定](Codex-Skills)

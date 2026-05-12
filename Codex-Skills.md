@@ -1,6 +1,8 @@
-# Codex Skills 設定
+# AI コーディングツール向けルール設定
 
-外注先が Codex を使って作業する場合は、このページの skills を入れてから着手してください。skills は Codex に作業ルールを読ませるためのローカル設定です。
+外注先が Codex、Claude Code などの AI コーディングツールを使って作業する場合は、このページのルールを使ってから着手してください。
+
+このページでは Codex の `skills` 形式で最小セットを配布しています。Claude Code など別ツールを使う場合は、同じ内容をそのツールのルールファイル、メモリ、プロジェクト指示、カスタムプロンプトに貼り付けて使ってください。
 
 ## 対象範囲
 
@@ -21,7 +23,7 @@
 - Drizzle を使う PJ: `drizzle-db-generate-stability`
 - `akademy_fes`: 上記 7 つをすべて入れる。DB 変更がない issue でも、Drizzle skill は入れておいてよい。
 
-## セットアップ
+## Codex でのセットアップ
 
 Codex の skills は、通常 `~/.codex/skills/<skill-name>/SKILL.md` に置きます。次のコマンドをローカル端末で実行すると、このページで使う最小版の skills を作成できます。
 
@@ -195,6 +197,17 @@ Codex に依頼するときは、必要な skill 名を明示しても構いま�
 ```text
 svelte5-runes と sveltekit-layered-architecture に沿って実装してください。
 ```
+
+## Claude Code など別ツールでの使い方
+
+Claude Code など Codex skills を直接読まないツールでは、このページの各 `SKILL.md` の内容を次のいずれかに転記してください。
+
+- repository のルールファイル
+- ツール側の project instructions
+- セッション開始時のプロンプト
+- チームで共有している開発ルール文書
+
+転記するときは、skill 名、使う場面、箇条書きのルールが残っていれば十分です。コマンド例は Codex 用なので、別ツールでは「このルールを読み込ませる」手段に置き換えてください。
 
 ## 外注 issue での使い分け
 
