@@ -1,8 +1,8 @@
 # AI コーディングツール向けルール設定
 
-外注先が Codex、Claude Code などの AI コーディングツールを使って作業する場合は、このページのルールを使ってから着手してください。
+外注先が Codex、Claude Code などの AI コーディングツールを使って作業する場合は、**このページのルールを使ってから着手**してください。
 
-このページでは Codex の `skills` 形式で最小セットを配布しています。Claude Code など別ツールを使う場合は、同じ内容をそのツールのルールファイル、メモリ、プロジェクト指示、カスタムプロンプトに貼り付けて使ってください。
+このページでは Codex の `skills` 形式で最小セットを配布しています。Claude Code など別ツールを使う場合は、**同じ内容をそのツールのルールファイル、メモリ、プロジェクト指示、カスタムプロンプトに貼り付けて**使ってください。
 
 ## 対象範囲
 
@@ -18,16 +18,16 @@
 
 ## PJ 別の目安
 
-- 全 PJ 共通: `github-via-gh`, `code-review-japanese`, `pr-intent-documentation`, `spec-comment-guardrails`
-- SvelteKit PJ: 上記に加えて `svelte5-runes`, `sveltekit-layered-architecture`
-- Drizzle を使う PJ: `drizzle-db-generate-stability`
-- `akademy_fes`: 上記 7 つをすべて入れる。DB 変更がない issue でも、Drizzle skill は入れておいてよい。
+- **全 PJ 共通**: `github-via-gh`, `code-review-japanese`, `pr-intent-documentation`, `spec-comment-guardrails`
+- **SvelteKit PJ**: 上記に加えて `svelte5-runes`, `sveltekit-layered-architecture`
+- **Drizzle を使う PJ**: `drizzle-db-generate-stability`
+- **`akademy_fes`**: 上記 7 つをすべて入れる。DB 変更がない issue でも、Drizzle skill は入れておいてよい。
 
 ## Codex でのセットアップ
 
 Codex の skills は、通常 `~/.codex/skills/<skill-name>/SKILL.md` に置きます。次のコマンドをローカル端末で実行すると、このページで使う最小版の skills を作成できます。
 
-既に同名 skill を持っている場合は上書きされます。必要なら先に `~/.codex/skills` をバックアップしてください。
+**既に同名 skill を持っている場合は上書きされます。** 必要なら先に `~/.codex/skills` をバックアップしてください。
 
 ```bash
 mkdir -p ~/.codex/skills
@@ -200,14 +200,14 @@ svelte5-runes と sveltekit-layered-architecture に沿って実装してくだ�
 
 ## Claude Code など別ツールでの使い方
 
-Claude Code など Codex skills を直接読まないツールでは、このページの各 `SKILL.md` の内容を次のいずれかに転記してください。
+Claude Code など Codex skills を直接読まないツールでは、**このページの各 `SKILL.md` の内容**を次のいずれかに転記してください。
 
 - repository のルールファイル
 - ツール側の project instructions
 - セッション開始時のプロンプト
 - チームで共有している開発ルール文書
 
-転記するときは、skill 名、使う場面、箇条書きのルールが残っていれば十分です。コマンド例は Codex 用なので、別ツールでは「このルールを読み込ませる」手段に置き換えてください。
+転記するときは、**skill 名、使う場面、箇条書きのルール**が残っていれば十分です。コマンド例は Codex 用なので、別ツールでは「このルールを読み込ませる」手段に置き換えてください。
 
 ## 外注 issue での使い分け
 
@@ -221,4 +221,4 @@ Claude Code など Codex skills を直接読まないツールでは、このペ
 
 ## 注意
 
-このページの skill は最小版です。各 PJ の `AGENTS.md` や README により厳しいルールがある場合は、そちらを優先してください。
+このページの skill は最小版です。**各 PJ の `AGENTS.md` や README により厳しいルールがある場合は、そちらを優先**してください。
