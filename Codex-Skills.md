@@ -9,6 +9,7 @@
 | skill | 対象 | 使う場面 |
 | --- | --- | --- |
 | `github-via-gh` | 全 PJ | GitHub issue / PR / label / Project を読む・更新する |
+| `grill-me` | 全 PJ | 初期開発前の設計、要件、実装方針を質問で詰める |
 | `code-review-japanese` | 全 PJ | PR レビュー、差分レビューを日本語で出す |
 | `pr-intent-documentation` | 全 PJ | PR 本文を書く・更新する |
 | `spec-comment-guardrails` | 全 PJ | 仕様上壊されやすい分岐や制約をコードコメントに残す |
@@ -18,10 +19,11 @@
 
 ## PJ 別の目安
 
-- **全 PJ 共通**: `github-via-gh`, `code-review-japanese`, `pr-intent-documentation`, `spec-comment-guardrails`
+- **全 PJ 共通**: `github-via-gh`, `grill-me`, `code-review-japanese`, `pr-intent-documentation`, `spec-comment-guardrails`
 - **SvelteKit PJ**: 上記に加えて `svelte5-runes`, `sveltekit-layered-architecture`
 - **Drizzle を使う PJ**: `drizzle-db-generate-stability`
-- **`akademy_fes`**: 上記 7 つをすべて入れる。DB 変更がない issue でも、Drizzle skill は入れておいてよい。
+- **初期開発 / 設計相談**: `grill-me` を先に使い、要件、設計分岐、未決事項を詰めてから実装に入る。
+- **`akademy_fes`**: 上記 8 つをすべて入れる。DB 変更がない issue でも、Drizzle skill は入れておいてよい。
 
 ## Codex でのセットアップ
 
@@ -180,6 +182,20 @@ Use GitHub CLI as the default mechanism for GitHub reads and writes.
 - If `gh` fails due to auth or network permissions, ask for the needed authentication or permission.
 - Prefer concise outputs and cite issue/PR number, title, state, and URL.
 SKILL
+
+mkdir -p ~/.codex/skills/grill-me
+cat > ~/.codex/skills/grill-me/SKILL.md <<'SKILL'
+---
+name: grill-me
+description: Interview the user relentlessly about a plan or design until reaching shared understanding, resolving each branch of the decision tree. Use when user wants to stress-test a plan, get grilled on their design, or mentions "grill me".
+---
+
+Interview me relentlessly about every aspect of this plan until we reach a shared understanding. Walk down each branch of the design tree, resolving dependencies between decisions one-by-one. For each question, provide your recommended answer.
+
+Ask the questions one at a time.
+
+If a question can be answered by exploring the codebase, explore the codebase instead.
+SKILL
 ```
 
 ## 確認方法
@@ -218,6 +234,7 @@ Claude Code など Codex skills を直接読まないツールでは、**この�
 - PR 本文作成: `pr-intent-documentation`
 - PR レビュー: `code-review-japanese`
 - GitHub issue / PR / Project 操作: `github-via-gh`
+- 初期開発前の設計相談、要件整理、方針の抜け漏れ確認: `grill-me`
 
 ## 注意
 
