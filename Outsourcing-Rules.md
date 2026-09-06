@@ -39,11 +39,11 @@ flowchart TD
 
 提出・レビュー依頼後、稼働を終了して「Project内Issue」の **対象Issueの完了報告ボタン**（赤枠②）を押します。レビュー終了・PRマージを待つ必要はなく、PR作成だけでは自動報告されません。
 
-> **ローカルのテスト画面**（2026年9月6日、新ルール有効）です。本番にボタンがない場合は運営へ確認してください。
+> **作業者権限のローカル・テスト画面**（2026年9月6日、新ルール有効）です。本番にボタンがない場合は運営へ確認してください。
 
-![② 対象Issueの行にある完了報告ボタン。赤枠は1行目の操作例です](https://raw.githubusercontent.com/wiki/techguide-jp/techguide-jp/assets/worker-guide/2026-09-06/completion-button-local-marked.png)
+![② 作業者向け画面の完了報告ボタン。赤枠は1行目の操作例です](https://raw.githubusercontent.com/wiki/techguide-jp/techguide-jp/assets/worker-guide/2026-09-06/completion-button-worker-marked.png)
 
-*テスト用Issueの操作例（赤枠・番号を追記）。[元のキャプチャ](https://raw.githubusercontent.com/wiki/techguide-jp/techguide-jp/assets/worker-guide/2026-09-06/completion-button-local-original.png)*
+*テスト用Issueの操作例（赤枠・番号を追記）。[元のキャプチャ](https://raw.githubusercontent.com/wiki/techguide-jp/techguide-jp/assets/worker-guide/2026-09-06/completion-button-worker-original.png)*
 
 押した時刻で固定報酬の帰属月が決まり、過去日には戻せません。**稼働終了・完了報告・月次確定申請は別の操作**です。
 
