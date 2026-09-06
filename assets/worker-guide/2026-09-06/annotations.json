@@ -1,0 +1,17 @@
+{
+  "generatedWith": "image_gen built-in",
+  "date": "2026-09-06",
+  "purpose": "操作位置のマーキング。原本も同じディレクトリに保存。",
+  "images": [
+    {
+      "source": "github-review-request-original.png",
+      "output": "github-review-request-marked.png",
+      "prompt": "Use case: precise-object-edit. Asset type: instructional screenshot for a Japanese GitHub Wiki. Input image 1 is the exact edit target, a real 1280x720 GitHub PR screenshot. Add ONLY a red outline rectangle and a small red numbered badge to mark the Reviewers controls at right. Outline the original Reviewers heading, reviewer row and gear area (approximately x=920,y=315,width=335,height=65), without covering any text or gear. Place a small red circular badge containing white digit \"1\" just outside its upper-left corner. Keep ALL original screenshot pixels, Japanese/English text, avatars, PR title, controls, colors, layout, resolution and framing unchanged. Do not redraw, retype, paraphrase, invent, rearrange, sharpen or stylize the UI. No captions, no other additions. The screenshot must remain accurate documentation; the red outline and badge are the only edit."
+    },
+    {
+      "source": "completion-button-local-original.png",
+      "output": "completion-button-local-marked.png",
+      "prompt": "Use case: precise-object-edit. Asset type: instructional screenshot for a Japanese GitHub Wiki. Input image 1 is the exact edit target, a real 1280x720 local test screenshot of the TechGuide work page. Add ONLY a red outline rectangle and a small red numbered badge around the FIRST ROW 完了報告 button, the middle green button between 開始 and 追加申請 (original button approximately x=911,y=387,width=128,height=38). Outline just outside it at x=905,y=381,width=140,height=50; leave the button label entirely unobstructed. Place a small red circular badge containing white digit \"2\" at the upper-right of that outline in the white space above the row. Do not mark the second row button. Keep ALL original screenshot pixels, Japanese text, Issue titles, controls, colors, layout, resolution and framing unchanged. Do not redraw, retype, paraphrase, invent, rearrange, sharpen or stylize the UI. No captions, no other additions. The screenshot must remain accurate documentation; the red outline and badge are the only edit."
+    }
+  ]
+}

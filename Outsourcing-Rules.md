@@ -18,13 +18,38 @@
 flowchart TD
   A[稼働開始] --> B[作業・動作確認]
   B --> C[稼働終了]
-  C -->|提出できる状態になったら| D[成果物を提出・レビュー依頼]
-  D --> E[完了報告]
+  C -->|提出できる状態になったら| D[① 成果物を提出・レビュー依頼]
+  D --> E[② 稼働画面で完了報告]
   E -->|レビュー修正で再稼働| A
 ```
 
+「完了報告」は **レビューに出せる状態の報告**で、レビュー合格の報告ではありません。次の2つを別々に行います。
+
+### ① 成果物を提出・レビュー依頼（GitHub）
+
+変更をpushしてPRを作成し、目的・変更点・確認結果・関連Issueを記載。Draftを解除し、**Reviewersの歯車（赤枠①）**から担当者へ依頼します。選べなければ、担当者にPRのURLを共有してください。
+
+![① 赤枠のReviewers欄の右端にある歯車から、レビュー担当者を選びます](https://raw.githubusercontent.com/wiki/techguide-jp/techguide-jp/assets/worker-guide/2026-09-06/github-review-request-marked.png)
+
+*GitHubの操作例（赤枠・番号を追記）。[元のキャプチャ](https://raw.githubusercontent.com/wiki/techguide-jp/techguide-jp/assets/worker-guide/2026-09-06/github-review-request-original.png)*
+
+調査などはIssueに結果や資料URLを載せて確認を依頼します。PRは必須ではありません。
+
+### ② 完了報告（TechGuideの稼働画面）
+
+提出・レビュー依頼後、稼働を終了して **「Project内Issue」の対象行 →「完了報告」（赤枠②）**を押します。レビュー終了・PRマージを待つ必要はなく、PR作成だけでは自動報告されません。
+
+> **ローカルのテスト画面（2026年9月6日、新ルール有効）**です。本番にボタンがない場合は運営へ確認してください。
+
+![② 対象Issueの行にある完了報告ボタン。赤枠は1行目の操作例です](https://raw.githubusercontent.com/wiki/techguide-jp/techguide-jp/assets/worker-guide/2026-09-06/completion-button-local-marked.png)
+
+*テスト用Issueの操作例（赤枠・番号を追記）。[元のキャプチャ](https://raw.githubusercontent.com/wiki/techguide-jp/techguide-jp/assets/worker-guide/2026-09-06/completion-button-local-original.png)*
+
+押した時刻で固定報酬の帰属月が決まり、過去日には戻せません。**稼働終了・完了報告・月次確定申請は別の操作**です。
+
+### 記録の修正・やり直し
+
 - 固定報酬でも、開始・終了を記録します。押し忘れや時刻の誤りは **追加・修正・除外申請** を出してください。
-- **稼働終了と完了報告は別の操作**です。完了報告は稼働を終了してから提出し、過去の日付には戻せません。
 - レビュー修正で再稼働すると、旧報告は無効になります。修正後に再度「完了報告」を出してください。報告後の時間帯を追加する修正申請でも同様です。
 - 誤った報告は「完了報告を取り下げ」で取り下げられます。Issue完了確認後の変更は運営へ相談してください。
 
