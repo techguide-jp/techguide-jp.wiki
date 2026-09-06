@@ -27,7 +27,7 @@ flowchart TD
 
 ### ① 成果物を提出・レビュー依頼（GitHub）
 
-変更をpushしてPRを作成し、目的・変更点・確認結果・関連Issueを記載。Draftを解除し、**Reviewersの歯車（赤枠①）**から担当者へ依頼します。選べなければ、担当者にPRのURLを共有してください。
+変更をpushしてPRを作成し、目的・変更点・確認結果・関連Issueを記載。Draftを解除し、**Reviewersの歯車**（赤枠①）から担当者へ依頼します。選べなければ、担当者にPRのURLを共有してください。
 
 ![① 赤枠のReviewers欄の右端にある歯車から、レビュー担当者を選びます](https://raw.githubusercontent.com/wiki/techguide-jp/techguide-jp/assets/worker-guide/2026-09-06/github-review-request-marked.png)
 
@@ -37,9 +37,9 @@ flowchart TD
 
 ### ② 完了報告（TechGuideの稼働画面）
 
-提出・レビュー依頼後、稼働を終了して **「Project内Issue」の対象行 →「完了報告」（赤枠②）**を押します。レビュー終了・PRマージを待つ必要はなく、PR作成だけでは自動報告されません。
+提出・レビュー依頼後、稼働を終了して「Project内Issue」の **対象Issueの完了報告ボタン**（赤枠②）を押します。レビュー終了・PRマージを待つ必要はなく、PR作成だけでは自動報告されません。
 
-> **ローカルのテスト画面（2026年9月6日、新ルール有効）**です。本番にボタンがない場合は運営へ確認してください。
+> **ローカルのテスト画面**（2026年9月6日、新ルール有効）です。本番にボタンがない場合は運営へ確認してください。
 
 ![② 対象Issueの行にある完了報告ボタン。赤枠は1行目の操作例です](https://raw.githubusercontent.com/wiki/techguide-jp/techguide-jp/assets/worker-guide/2026-09-06/completion-button-local-marked.png)
 
