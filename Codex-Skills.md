@@ -11,7 +11,7 @@
 | `github-via-gh` | 全 PJ | GitHub issue / PR / label / Project を読む・更新する |
 | `grill-me` | 全 PJ | 初期開発前の設計、要件、実装方針を質問で詰める |
 | `code-review-japanese` | 全 PJ | PR レビュー、差分レビューを日本語で出す |
-| `pr-intent-documentation` | 全 PJ | PR 本文を書く・更新する |
+| `pr-intent-documentation` | 全 PJ | PR 本文を書く・更新する。画面変更は修正後のキャプチャを添える |
 | `spec-comment-guardrails` | 全 PJ | 仕様上壊されやすい分岐や制約をコードコメントに残す |
 | `svelte5-runes` | Svelte / SvelteKit | Svelte 5 runes 前提で `.svelte` を編集する |
 | `sveltekit-layered-architecture` | SvelteKit | route / server / service の責務分離を守る |
@@ -25,13 +25,21 @@
 - **初期開発 / 設計相談**: `grill-me` を先に使い、要件、設計分岐、未決事項を詰めてから実装に入る。
 - **`akademy_fes`**: 上記 8 つをすべて入れる。DB 変更がない issue でも、Drizzle skill は入れておいてよい。
 
+## PR 本文と画面キャプチャ
+
+PR 本文は「概要 → 既存実装の調整意図（該当時）→ 画面キャプチャ → レビュー指摘対応（該当時）→ 検証」を基本構成とします。
+
+画面を変更した場合は、実際の修正後画面のキャプチャを本文へ貼り、対象画面・表示状態・確認環境・画面幅を添えてください。比較が必要な場合は修正前も添え、PC・モバイル両方に影響する変更はそれぞれ示します。画像はGitHub上で見られる形で添付し、ローカルの保存先だけで済ませないでください。
+
+画面変更がない場合は「該当なし」と理由を書きます。撮影・添付ができなかった場合や未確認の動作は、その理由を明記してください。
+
 ## Codex でのセットアップ
 
 Codex の skills は、通常 `~/.codex/skills/<skill-name>/SKILL.md` に置きます。次のコマンドをローカル端末で実行すると、このページで使う最小版の skills を作成できます。
 
 **既に同名 skill を持っている場合は上書きされます。** 必要なら先に `~/.codex/skills` をバックアップしてください。
 
-```bash
+````bash
 mkdir -p ~/.codex/skills
 
 mkdir -p ~/.codex/skills/svelte5-runes
@@ -138,29 +146,65 @@ mkdir -p ~/.codex/skills/pr-intent-documentation
 cat > ~/.codex/skills/pr-intent-documentation/SKILL.md <<'SKILL'
 ---
 name: pr-intent-documentation
-description: Use this skill when creating, reviewing, or updating GitHub PR descriptions. The PR body should explain not only what changed, but why existing code was adjusted.
+description: Use when creating, reviewing, or updating GitHub PR descriptions. Explain the problem, why existing implementation was adjusted, and verification results; include screenshots of changed screens for UI changes.
 ---
 
 # PR Intent Documentation
 
-Use this when writing or updating PR bodies.
+## Purpose
 
-- Explain what changed and why existing implementation was adjusted.
-- Call out what regression, mismatch, or operational risk the change prevents.
-- If responding to review feedback, summarize the reviewer concern and the fix intent.
-- For generated or formatting changes, say whether they are the result of a generation rule.
-- Include verification commands that match the change.
+PR本文だけで、解決する問題、変更理由、検証結果をレビュー担当者が追える状態にする。画面を変更したPRでは、実際の修正後画面のキャプチャも本文へ貼る。
 
-Recommended shape:
+## Workflow
 
+1. 差分を確認し、解決する問題と変更後の動作を概要に書く。
+2. 既存実装の調整について、何を変えたか、なぜ変えたか、防ぐ不整合・回帰・運用リスクを短く書く。
+   - 削除・統合、共通化、設定の移動、hook/middlewareの条件追加などは、差分だけでは分からない意図を残す。
+   - 代替案を採らなかった理由がレビューに必要な場合は、その理由も書く。
+3. 画面変更がある場合は、修正後の画面をブラウザで表示してキャプチャし、下記のルールでPR本文へ貼る。
+4. レビュー指摘への対応がある場合は、指摘の要点と修正意図をまとめる。
+5. 生成物や整形差分は、生成ルール変更の結果なのかを明記する。
+6. 検証欄に、今回の変更に対応する確認と結果、未確認事項を書く。local・Preview・Productionの確認結果は区別する。
+
+## 画面キャプチャ
+
+- 画面変更があるPRでは、実際に動作する修正後画面のキャプチャを必ず本文へ貼る。比較が必要な場合は修正前も添える。
+- 対象画面、表示状態、確認環境（local / Previewなど）、画面幅を画像の前後に記載する。PCとモバイルの両方に影響する変更は、それぞれの画面を示す。
+- GitHubの画像添付URL、またはレビュー担当者がGitHub上で閲覧できるリポジトリ内画像のURLを使い、Markdownの画像として表示する。ローカルの絶対パスや一時ファイルのパスだけを貼らない。
+- 検証用データを使い、個人情報や認証情報が写る場合は必要な箇所をマスクする。
+- モックや生成画像を、実装後の画面キャプチャとして扱わない。
+- 画面変更がない場合は「該当なし」と理由を書く。撮影やGitHubへの添付ができない場合は、未取得・未添付と理由を明記し、確認済みとして扱わない。
+
+## PR Body Shape
+
+以下を基本構成とする。`既存実装の調整意図` と `レビュー指摘対応` は、該当する場合だけ残す。
+
+```markdown
 ## 概要
-- ...
+- 解決する問題と変更後の動作
 
 ## 既存実装の調整意図
-- ...
+- 対象の既存実装を変える理由と、防ぐ不具合・運用リスク
+
+## 画面キャプチャ
+- 対象画面・表示状態・確認環境・画面幅
+<!-- 画面変更がある場合は、ここに修正後のキャプチャをGitHub上で表示できる画像として貼る。必要なら修正前も添える。 -->
+<!-- 画面変更がなければ「該当なし：画面変更を含まない」など、理由を書く。 -->
+
+## レビュー指摘対応
+- 指摘の要点と修正意図（該当する場合）
 
 ## 検証
-- ...
+- 実行した確認と結果
+- 未確認事項と理由（ある場合）
+```
+
+## Quality Bar
+
+- 「リファクタしました」「既存に合わせました」だけで終わらせず、何の重複・ずれ・運用ミスを防ぐためかを書く。
+- 特に削除差分、共通化、noindex/robots/canonical、認証・権限・決済・生成物の変更は意図を残す。
+- キャプチャは見た目の確認を支える証拠として使い、操作や保存結果の検証は別に記録する。
+- 本文は長くしすぎない。1調整につき1 bulletを基本にし、詳細はレビューに必要な箇所に絞る。
 SKILL
 
 mkdir -p ~/.codex/skills/github-via-gh
@@ -196,7 +240,7 @@ Ask the questions one at a time.
 
 If a question can be answered by exploring the codebase, explore the codebase instead.
 SKILL
-```
+````
 
 ## 確認方法
 
@@ -231,7 +275,7 @@ Claude Code など Codex skills を直接読まないツールでは、**この�
 - SvelteKit の server action / load / API 変更: `sveltekit-layered-architecture`
 - DB schema / migration 変更: `drizzle-db-generate-stability`
 - 認可、例外仕様、fallback、外部連携制約を実装: `spec-comment-guardrails`
-- PR 本文作成: `pr-intent-documentation`
+- PR 本文作成・修正画面キャプチャの添付: `pr-intent-documentation`
 - PR レビュー: `code-review-japanese`
 - GitHub issue / PR / Project 操作: `github-via-gh`
 - 初期開発前の設計相談、要件整理、方針の抜け漏れ確認: `grill-me`
